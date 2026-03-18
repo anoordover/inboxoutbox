@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Contracts/Contracts.csproj" />
+  <Project Path="FindCalls/FindCalls.csproj" />
+  <Project Path="Inbox/Inbox.csproj" />
+  <Project Path="Outbox/Outbox.csproj" />
+  <Project Path="OutBoxInbox.AppHost/OutBoxInbox.AppHost.csproj" />
+  <Project Path="OutBoxInbox.ServiceDefaults/OutBoxInbox.ServiceDefaults.csproj" />
+</Solution>

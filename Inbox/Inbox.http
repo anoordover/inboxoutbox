@@ -1,0 +1,6 @@
+@Inbox_HostAddress = http://localhost:5129
+
+GET http://localhost:5129/weatherforecast/
+Accept: application/json
+
+###
