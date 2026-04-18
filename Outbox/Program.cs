@@ -13,8 +13,13 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContextPool<OutboxDbContext>(ConfigurePg);
 builder.Services.AddMassTransit(x =>
 {
-    x.UsingRabbitMq((context, cfg) => 
-        cfg.Host(builder.Configuration.GetConnectionString("rabbitmq")));
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host(builder.Configuration.GetConnectionString("rabbitmq"));
+        cfg.Message<TweedeMelding>(m =>
+        {
+        });
+    });
     x.AddEntityFrameworkOutbox<OutboxDbContext>(o =>
     {
         o.UsePostgres();

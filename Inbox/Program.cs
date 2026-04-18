@@ -5,13 +5,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.AddNpgsqlDbContext<InboxDbContext>("inboxDb");
 builder.Services.AddMassTransit(configurator =>
 {
     configurator.AddConsumer<MeldingConsumer, MeldingConsumerDefinition>();
+    configurator.AddConsumer<TweedeMeldingConsumer, TweedeMeldingConsumerDefinition>();
+    configurator.AddConsumer<GeenOutboxMeldingConsumer>();
     configurator.UsingRabbitMq((context, cfg) =>
     {
         cfg.Host(builder.Configuration.GetConnectionString("rabbitmq"));
