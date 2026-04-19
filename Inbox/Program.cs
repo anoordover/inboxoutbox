@@ -7,7 +7,9 @@ builder.AddServiceDefaults();
 
 builder.Services.AddOpenApi();
 builder.AddNpgsqlDbContext<InboxDbContext>("inboxDb");
-builder.Services.AddMassTransit(configurator =>
+builder.Services
+    .AddScoped<MeldingPublisher>()
+    .AddMassTransit(configurator =>
 {
     configurator.AddConsumer<MeldingConsumer, MeldingConsumerDefinition>();
     configurator.AddConsumer<TweedeMeldingConsumer, TweedeMeldingConsumerDefinition>();
@@ -19,8 +21,9 @@ builder.Services.AddMassTransit(configurator =>
     });
     configurator.AddEntityFrameworkOutbox<InboxDbContext>(o =>
     {
+        o.QueryDelay = TimeSpan.FromMinutes(5);
         o.UsePostgres();
-        o.DuplicateDetectionWindow = TimeSpan.FromSeconds(60);
+        o.DuplicateDetectionWindow = TimeSpan.FromMinutes(5);
     });
 });
 

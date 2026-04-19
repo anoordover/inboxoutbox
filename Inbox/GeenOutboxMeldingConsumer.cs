@@ -14,6 +14,7 @@ public class GeenOutboxMeldingConsumer : IConsumer<GeenOutboxMelding>
 
     public async Task Consume(ConsumeContext<GeenOutboxMelding> context)
     {
+        _logger.LogInformation("Start");
         using var scope2 = _logger.BeginScope(new List<KeyValuePair<string, object>>
         {
             new("ConsumerName", GetType().Name),
@@ -21,5 +22,6 @@ public class GeenOutboxMeldingConsumer : IConsumer<GeenOutboxMelding>
         await Task.Delay(5000);
         _logger.LogInformation("{Greeting}", context.Message.Greeting);
         await context.Publish(new FinaleMelding(context.Message.Greeting));
+        _logger.LogInformation("End");
     }
 }
